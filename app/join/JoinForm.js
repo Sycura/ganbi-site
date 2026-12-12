@@ -1,11 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SITE, services } from '../data';
 
 export default function JoinForm() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
+  const [pre, setPre] = useState({ shop: '', area: '', claim: false });
+
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      setPre({ shop: q.get('shop') || '', area: q.get('area') || '', claim: q.get('claim') === '1' });
+    } catch (e) {}
+  }, []);
 
   function onSubmit(e) {
     e.preventDefault();
@@ -17,7 +25,7 @@ export default function JoinForm() {
     }
     setError('');
     const msg = [
-      'طلب تسجيل محل في جنبي',
+      pre.claim ? 'طلب توثيق محل موجود على جنبي' : 'طلب تسجيل محل في جنبي',
       `الاسم: ${f.get('name')}`,
       `اسم المحل: ${f.get('shop')}`,
       `النشاط: ${f.get('service')}`,
@@ -43,15 +51,16 @@ export default function JoinForm() {
   }
 
   return (
-    <form className="card form" onSubmit={onSubmit} noValidate>
-      <h2>بياناتك</h2>
+    <form className="card form" onSubmit={onSubmit} noValidate key={pre.shop + pre.area}>
+      <h2>{pre.claim ? 'وثّق محلك' : 'بياناتك'}</h2>
+      {pre.claim ? <p className="note">محلك ظاهر على جنبي ومكتوب عليه "لم يُوثّق بعد". ابعت بياناتك، والمندوب هيزورك ويوثّقه ببلاش.</p> : null}
       <label>
         اسمك
         <input name="name" required autoComplete="name" />
       </label>
       <label>
         اسم المحل أو الورشة
-        <input name="shop" required />
+        <input name="shop" required defaultValue={pre.shop} />
       </label>
       <label>
         النشاط
@@ -69,7 +78,7 @@ export default function JoinForm() {
       </label>
       <label>
         عنوان المحل
-        <input name="address" required placeholder={`الشارع أو المنطقة في ${SITE.city}`} />
+        <input name="address" required defaultValue={pre.area} placeholder={`الشارع أو المنطقة في ${SITE.city}`} />
       </label>
       <label>
         ملاحظات (اختياري)

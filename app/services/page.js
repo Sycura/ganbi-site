@@ -1,5 +1,6 @@
 import { Page, PageHero } from '../components';
 import { SITE, services } from '../data';
+import LocationPicker from '../LocationPicker';
 
 export const metadata = {
   title: `كل الخدمات في ${SITE.city} | جنبي Ganbi`,
@@ -17,6 +18,8 @@ export default function ServicesIndex() {
       />
       <section className="section">
         <div className="container">
+          <LocationPicker />
+          <div style={{ height: 32 }} />
           <div className="grid grid-services">
             {services.map((v) => (
               <a className="service" key={v.slug} href={`/services/${v.slug}/`}>

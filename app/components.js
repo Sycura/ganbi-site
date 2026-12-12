@@ -9,6 +9,7 @@ export function Header() {
         </a>
         <nav className="nav" aria-label="القائمة الرئيسية">
           <a href="/services/">الخدمات</a>
+          <a href="/articles/">دليل {SITE.city}</a>
           <a href="/#how">إزاي بيشتغل</a>
           <a href="/about/">من نحن</a>
           <a href="/join/" className="btn btn-dark btn-small">سجّل محلك</a>
@@ -35,6 +36,7 @@ export function Footer() {
         </div>
         <div className="footer-col">
           <strong>جنبي</strong>
+          <a href="/articles/">مقالات دليل {SITE.city}</a>
           <a href="/about/">من نحن وتواصل معنا</a>
           <a href="/join/">سجّل محلك</a>
           <a href="/terms/">الشروط والأحكام</a>
@@ -65,6 +67,53 @@ export function PageHero({ eyebrow, title, lead }) {
         {eyebrow ? <span className="pill">{eyebrow}</span> : null}
         <h1>{title}</h1>
         {lead ? <p className="lead">{lead}</p> : null}
+      </div>
+    </section>
+  );
+}
+
+export function ListingCard({ l }) {
+  const claim = `/join/?claim=1&shop=${encodeURIComponent(l.name)}`;
+  return (
+    <div className="listing">
+      <div className="pro-avatar">{l.name.replace(/^(مطعم|جزارة|مركز|دليفري|كشري)\s+/, '').charAt(0)}</div>
+      <div className="listing-info">
+        <strong>{l.name}</strong>
+        <span>{[l.trade, l.addr].filter(Boolean).join(' · ')}</span>
+        {l.verified ? (
+          <span className="badge">موثّق ✓</span>
+        ) : (
+          <span className="badge badge-muted">لم يُوثّق بعد</span>
+        )}
+      </div>
+      <div className="listing-actions">
+        {l.phone ? <a className="btn btn-primary btn-small" href={`tel:${l.phone}`}>اتصل</a> : null}
+        {!l.verified ? <a className="listing-claim" href={claim}>ده محلك؟ وثّقه</a> : null}
+      </div>
+    </div>
+  );
+}
+
+export function ListingsSection({ items, serviceName, city }) {
+  return (
+    <section className="section">
+      <div className="container">
+        <div className="section-head">
+          <h2>{serviceName} في {city}</h2>
+          <p className="lead">
+            المحلات اللي عليها &quot;لم يُوثّق بعد&quot; بياناتها من أهل البلد، ولسه مندوب جنبي مزارهاش. أول ما تتزار هتاخد علامة موثّق.
+          </p>
+        </div>
+        {items.length ? (
+          <div className="listings">
+            {items.map((l) => <ListingCard key={l.id} l={l} />)}
+          </div>
+        ) : (
+          <div className="card card-accent">
+            <p className="lead">لسه مفيش محلات {serviceName} على جنبي في {city}. لو تعرف حد كويس، أو إنت صاحب المحل، سجّله.</p>
+            <a href="/join/" className="btn btn-dark">سجّل محل</a>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
-import { Page, PageHero } from '../../components';
+import { Page, PageHero, ListingsSection } from '../../components';
+import { listingsFor } from '../../listings';
 import { SITE, services, whatsappLink } from '../../data';
 
 export const dynamicParams = false;
@@ -69,6 +70,8 @@ export default async function ServicePage({ params }) {
           </div>
         </div>
       </section>
+
+      <ListingsSection items={listingsFor(s.slug)} serviceName={s.name} city={SITE.city} />
 
       <section className="section warm">
         <div className="container">

@@ -1,5 +1,7 @@
 import { Page } from './components';
 import { SITE, services, whatsappLink } from './data';
+import LocationPicker from './LocationPicker';
+import { getArticles } from './articles-lib';
 
 const pros = [
   { initial: 'م', name: '[اسم المحل]', meta: 'سباكة · على بُعد [٥٠٠ متر]' },
@@ -33,6 +35,7 @@ const jsonLd = {
 
 export default function Home() {
   const orderHref = whatsappLink('أهلًا، محتاج خدمة من جنبي:') || '/services/';
+  const latest = getArticles().slice(0, 3);
   return (
     <Page>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -54,6 +57,7 @@ export default function Home() {
               <a href={orderHref} className="btn btn-primary">اطلب خدمة دلوقتي</a>
               <a href="/join/" className="btn btn-outline">سجّل محلك</a>
             </div>
+            <LocationPicker />
           </div>
           <div className="hero-visual" aria-hidden="true">
             <div className="mock">
@@ -110,6 +114,26 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {latest.length ? (
+        <section className="section warm">
+          <div className="container">
+            <div className="section-head">
+              <h2>دليل {SITE.city}</h2>
+              <p className="lead">مقالات عن خدمات ومحلات {SITE.city}.</p>
+            </div>
+            <div className="article-list">
+              {latest.map((a) => (
+                <a className="article-card" key={a.slug} href={`/articles/${a.slug}/`}>
+                  <h2>{a.title}</h2>
+                  <p>{a.description}</p>
+                </a>
+              ))}
+            </div>
+            <a href="/articles/" className="btn btn-outline" style={{ marginTop: 20 }}>كل المقالات</a>
+          </div>
+        </section>
+      ) : null}
 
       <section id="trust" className="section trust">
         <div className="container">
